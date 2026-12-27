@@ -36,7 +36,7 @@ Packages are built and attached to every [GitHub release](https://github.com/hit
 | Language | Install |
 |---|---|
 | TypeScript / JavaScript (Node.js 18+) | `npm install https://github.com/hitechcloudvn/hitechcloud-domain-sdk/releases/download/v0.1.0/hitechcloud-domain-0.1.0.tgz` |
-| Python 3.9+ | `pip install "hitechcloud-domain @ git+https://github.com/hitechcloudvn/hitechcloud-domain-sdk@v0.1.0#subdirectory=python"` |
+| Python 3.10+ | `pip install "hitechcloud-domain @ git+https://github.com/hitechcloudvn/hitechcloud-domain-sdk@v0.1.0#subdirectory=python"` |
 | Go 1.21+ | `go get github.com/hitechcloudvn/hitechcloud-domain-sdk/go@v0.1.0` |
 | PHP 8.1+ | add `{"type": "vcs", "url": "https://github.com/hitechcloudvn/hitechcloud-domain-sdk"}` to `repositories`, then `composer require hitechcloud/domain-sdk:^0.1` |
 | Java 17+ | download `hitechcloud-domain-0.1.0.jar` from the release (Maven `vn.hitechcloud:hitechcloud-domain:0.1.0` once published) |
