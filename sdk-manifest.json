@@ -1,0 +1,1588 @@
+{
+  "key": "domain",
+  "title": "HiTechCloud Domains & DNS",
+  "summary_en": "Register, renew and transfer domains, manage nameservers, contacts and DNS zones through the User API.",
+  "summary_vi": "Đăng ký, gia hạn, chuyển tên miền, quản lý nameserver, liên hệ và vùng DNS qua User API.",
+  "products": [
+    "/ten-mien"
+  ],
+  "portal": "https://my.hitechcloud.vn",
+  "docs": "https://developers.hitechcloud.vn/user-api",
+  "base_url": "https://api.hitechcloud.vn/api",
+  "env_prefix": "HITECHCLOUD",
+  "env_url": "HITECHCLOUD_API_URL",
+  "env_key": "HITECHCLOUD_TOKEN",
+  "env_secret": "HITECHCLOUD_SECRET",
+  "auth": {
+    "type": "bearer",
+    "key_hint": "hbuat_... personal access token or JWT"
+  },
+  "idempotency_header": null,
+  "error_format": "{\"error\": [\"<code>\"]}",
+  "user_api_group": true,
+  "catalog": [
+    {
+      "key": "domains",
+      "title": "Đăng ký tên miền",
+      "page": "/ten-mien",
+      "categories": [
+        "ten-mien"
+      ]
+    },
+    {
+      "key": "dns-zone",
+      "title": "DNS Zone",
+      "page": "/ten-mien",
+      "categories": [
+        "dns-zone"
+      ]
+    }
+  ],
+  "catalog_list_endpoint": {
+    "group": "services",
+    "id": "service",
+    "items_key": "services",
+    "category_field": "category_url"
+  },
+  "endpoints": [
+    {
+      "id": "domain",
+      "group": "domains",
+      "method": "GET",
+      "path": "/whois/{domain}",
+      "summary_en": "Whois Domain",
+      "summary_vi": "Whois Domain",
+      "query": [],
+      "body": null,
+      "body_fields": [],
+      "response": "json",
+      "idempotent": true,
+      "dangerous": false
+    },
+    {
+      "id": "domain2",
+      "group": "domains",
+      "method": "GET",
+      "path": "/domain",
+      "summary_en": "List Domains",
+      "summary_vi": "List Domains",
+      "query": [],
+      "body": null,
+      "body_fields": [],
+      "response": "json",
+      "idempotent": true,
+      "dangerous": false
+    },
+    {
+      "id": "domainDetails",
+      "group": "domains",
+      "method": "GET",
+      "path": "/domain/{id}",
+      "summary_en": "Domain details",
+      "summary_vi": "Domain details",
+      "query": [],
+      "body": null,
+      "body_fields": [],
+      "response": "json",
+      "idempotent": true,
+      "dangerous": false
+    },
+    {
+      "id": "domainNameDetails",
+      "group": "domains",
+      "method": "GET",
+      "path": "/domain/name/{name}",
+      "summary_en": "Domain details by name",
+      "summary_vi": "Domain details by name",
+      "query": [],
+      "body": null,
+      "body_fields": [],
+      "response": "json",
+      "idempotent": true,
+      "dangerous": false
+    },
+    {
+      "id": "domainNsGet",
+      "group": "domains",
+      "method": "GET",
+      "path": "/domain/{id}/ns",
+      "summary_en": "Get domain nameservers",
+      "summary_vi": "Get domain nameservers",
+      "query": [],
+      "body": null,
+      "body_fields": [],
+      "response": "json",
+      "idempotent": true,
+      "dangerous": false
+    },
+    {
+      "id": "domainNs",
+      "group": "domains",
+      "method": "PUT",
+      "path": "/domain/{id}/ns",
+      "summary_en": "Update domain nameservers",
+      "summary_vi": "Update domain nameservers",
+      "query": [],
+      "body": "json",
+      "body_fields": [
+        {
+          "name": "nameservers",
+          "type": "array",
+          "required": false,
+          "description": "List of nameservers to use"
+        }
+      ],
+      "response": "json",
+      "idempotent": true,
+      "dangerous": false
+    },
+    {
+      "id": "domainEppcode",
+      "group": "domains",
+      "method": "GET",
+      "path": "/domain/{id}/epp",
+      "summary_en": "Get domain EPP Code",
+      "summary_vi": "Get domain EPP Code",
+      "query": [],
+      "body": null,
+      "body_fields": [],
+      "response": "json",
+      "idempotent": true,
+      "dangerous": false
+    },
+    {
+      "id": "domainSync",
+      "group": "domains",
+      "method": "POST",
+      "path": "/domain/{id}/sync",
+      "summary_en": "Synchronize domain",
+      "summary_vi": "Synchronize domain",
+      "query": [],
+      "body": "json",
+      "body_fields": [],
+      "response": "json",
+      "idempotent": false,
+      "dangerous": false
+    },
+    {
+      "id": "domainReglock",
+      "group": "domains",
+      "method": "GET",
+      "path": "/domain/{id}/reglock",
+      "summary_en": "Get domain lock",
+      "summary_vi": "Get domain lock",
+      "query": [],
+      "body": null,
+      "body_fields": [],
+      "response": "json",
+      "idempotent": true,
+      "dangerous": false
+    },
+    {
+      "id": "domainReglockUpdate",
+      "group": "domains",
+      "method": "PUT",
+      "path": "/domain/{id}/reglock",
+      "summary_en": "Update domain lock",
+      "summary_vi": "Update domain lock",
+      "query": [],
+      "body": "json",
+      "body_fields": [
+        {
+          "name": "switch",
+          "type": "boolean",
+          "required": false,
+          "description": "Enable or disable domain lock, use true to enable."
+        }
+      ],
+      "response": "json",
+      "idempotent": true,
+      "dangerous": false
+    },
+    {
+      "id": "domainIdprotectionUpdate",
+      "group": "domains",
+      "method": "PUT",
+      "path": "/domain/{id}/idprotection",
+      "summary_en": "Update domain ID Protection",
+      "summary_vi": "Update domain ID Protection",
+      "query": [],
+      "body": "json",
+      "body_fields": [
+        {
+          "name": "switch",
+          "type": "boolean",
+          "required": false,
+          "description": "Enable or disable ID orotection, use true to enable."
+        }
+      ],
+      "response": "json",
+      "idempotent": true,
+      "dangerous": false
+    },
+    {
+      "id": "domainContactGet",
+      "group": "domains",
+      "method": "GET",
+      "path": "/domain/{id}/contact",
+      "summary_en": "Get domain contact info",
+      "summary_vi": "Get domain contact info",
+      "query": [],
+      "body": null,
+      "body_fields": [],
+      "response": "json",
+      "idempotent": true,
+      "dangerous": false
+    },
+    {
+      "id": "domainContactUpdate",
+      "group": "domains",
+      "method": "PUT",
+      "path": "/domain/{id}/contact",
+      "summary_en": "Update domain contact info",
+      "summary_vi": "Update domain contact info",
+      "query": [],
+      "body": "json",
+      "body_fields": [
+        {
+          "name": "contact_info",
+          "type": "array",
+          "required": false,
+          "description": ""
+        }
+      ],
+      "response": "json",
+      "idempotent": true,
+      "dangerous": false
+    },
+    {
+      "id": "domainEmailForwarding",
+      "group": "domains",
+      "method": "GET",
+      "path": "/domain/{id}/emforwarding",
+      "summary_en": "Get email forwarding",
+      "summary_vi": "Get email forwarding",
+      "query": [],
+      "body": null,
+      "body_fields": [],
+      "response": "json",
+      "idempotent": true,
+      "dangerous": false
+    },
+    {
+      "id": "domainEmailForwardingUpdate",
+      "group": "domains",
+      "method": "PUT",
+      "path": "/domain/{id}/emforwarding",
+      "summary_en": "Update email forwarding",
+      "summary_vi": "Update email forwarding",
+      "query": [],
+      "body": "json",
+      "body_fields": [
+        {
+          "name": "from",
+          "type": "string",
+          "required": false,
+          "description": "Email address that you want to forward"
+        },
+        {
+          "name": "to",
+          "type": "string",
+          "required": false,
+          "description": "Email address that will receive forwarded emails"
+        }
+      ],
+      "response": "json",
+      "idempotent": true,
+      "dangerous": false
+    },
+    {
+      "id": "domainForwardingUpdate",
+      "group": "domains",
+      "method": "PUT",
+      "path": "/domain/{id}/forwarding",
+      "summary_en": "Update domain forwarding",
+      "summary_vi": "Update domain forwarding",
+      "query": [],
+      "body": "json",
+      "body_fields": [],
+      "response": "json",
+      "idempotent": true,
+      "dangerous": false
+    },
+    {
+      "id": "domainAutorenew",
+      "group": "domains",
+      "method": "GET",
+      "path": "/domain/{id}/autorenew",
+      "summary_en": "Get domain autorenew",
+      "summary_vi": "Get domain autorenew",
+      "query": [],
+      "body": null,
+      "body_fields": [],
+      "response": "json",
+      "idempotent": true,
+      "dangerous": false
+    },
+    {
+      "id": "domainAutorenewUpdate",
+      "group": "domains",
+      "method": "PUT",
+      "path": "/domain/{id}/autorenew",
+      "summary_en": "Enable/disable domain autorenew",
+      "summary_vi": "Enable/disable domain autorenew",
+      "query": [],
+      "body": "json",
+      "body_fields": [
+        {
+          "name": "autorenew",
+          "type": "boolean",
+          "required": false,
+          "description": ""
+        }
+      ],
+      "response": "json",
+      "idempotent": true,
+      "dangerous": true
+    },
+    {
+      "id": "domainLookup",
+      "group": "domains",
+      "method": "POST",
+      "path": "/domain/lookup",
+      "summary_en": "Domain availability",
+      "summary_vi": "Domain availability",
+      "query": [],
+      "body": "json",
+      "body_fields": [
+        {
+          "name": "name",
+          "type": "string",
+          "required": false,
+          "description": "Domain name"
+        }
+      ],
+      "response": "json",
+      "idempotent": false,
+      "dangerous": false
+    },
+    {
+      "id": "domainTlds",
+      "group": "domains",
+      "method": "GET",
+      "path": "/domain/order",
+      "summary_en": "Available TLDs",
+      "summary_vi": "Available TLDs",
+      "query": [],
+      "body": null,
+      "body_fields": [],
+      "response": "json",
+      "idempotent": true,
+      "dangerous": false
+    },
+    {
+      "id": "domainOrder",
+      "group": "domains",
+      "method": "POST",
+      "path": "/domain/order",
+      "summary_en": "Order new domain",
+      "summary_vi": "Order new domain",
+      "query": [],
+      "body": "json",
+      "body_fields": [
+        {
+          "name": "name",
+          "type": "string",
+          "required": false,
+          "description": "Domain name"
+        },
+        {
+          "name": "years",
+          "type": "string",
+          "required": false,
+          "description": "Number of years"
+        },
+        {
+          "name": "action",
+          "type": "string",
+          "required": false,
+          "description": "register|transfer"
+        },
+        {
+          "name": "tld_id",
+          "type": "string",
+          "required": false,
+          "description": "TLD id"
+        },
+        {
+          "name": "pay_method",
+          "type": "integer",
+          "required": false,
+          "description": "Payment method ID"
+        },
+        {
+          "name": "epp",
+          "type": "string",
+          "required": false,
+          "description": "EPP Transfer code, required when transfering some domains"
+        },
+        {
+          "name": "nameservers",
+          "type": "array",
+          "required": false,
+          "description": "Optional array with 2 - 4 nameservers that you want to use"
+        },
+        {
+          "name": "registrant",
+          "type": "integer",
+          "required": false,
+          "description": "Optional contact ID to use for registrant contact this domain"
+        },
+        {
+          "name": "admin",
+          "type": "integer",
+          "required": false,
+          "description": "Optional contact ID to use for admin contact this domain"
+        },
+        {
+          "name": "tech",
+          "type": "integer",
+          "required": false,
+          "description": "Optional contact ID to use for tech contact this domain"
+        },
+        {
+          "name": "billing",
+          "type": "integer",
+          "required": false,
+          "description": "Optional contact ID to use for billing contact this domain"
+        },
+        {
+          "name": "data",
+          "type": "array",
+          "required": false,
+          "description": "Addditional data required for some TLDs"
+        },
+        {
+          "name": "aff_id",
+          "type": "integer",
+          "required": false,
+          "description": "Affiliate ID"
+        }
+      ],
+      "response": "json",
+      "idempotent": false,
+      "dangerous": true
+    },
+    {
+      "id": "domainTldFroms",
+      "group": "domains",
+      "method": "GET",
+      "path": "/domain/order/{id}/form",
+      "summary_en": "Additinal data for TLD",
+      "summary_vi": "Additinal data for TLD",
+      "query": [
+        {
+          "name": "tld_id",
+          "type": "integer",
+          "required": false,
+          "description": "TLD ID"
+        }
+      ],
+      "body": null,
+      "body_fields": [],
+      "response": "json",
+      "idempotent": true,
+      "dangerous": false
+    },
+    {
+      "id": "domainRenew",
+      "group": "domains",
+      "method": "POST",
+      "path": "/domain/{id}/renew",
+      "summary_en": "Renew domain",
+      "summary_vi": "Renew domain",
+      "query": [],
+      "body": "json",
+      "body_fields": [
+        {
+          "name": "years",
+          "type": "string",
+          "required": false,
+          "description": "Number of years"
+        },
+        {
+          "name": "pay_method",
+          "type": "integer",
+          "required": false,
+          "description": "Payment method ID"
+        }
+      ],
+      "response": "json",
+      "idempotent": false,
+      "dangerous": true
+    },
+    {
+      "id": "domainDnssecFetch",
+      "group": "domains",
+      "method": "GET",
+      "path": "/domain/{id}/dnssec/fetch",
+      "summary_en": "Fetch DNSSEC key from nameservers",
+      "summary_vi": "Fetch DNSSEC key from nameservers",
+      "query": [],
+      "body": null,
+      "body_fields": [],
+      "response": "json",
+      "idempotent": true,
+      "dangerous": false
+    },
+    {
+      "id": "getWhois",
+      "group": "domains",
+      "method": "GET",
+      "path": "/whoislookup/{domain}",
+      "summary_en": "Perform WHOIS Lookup",
+      "summary_vi": "Perform WHOIS Lookup",
+      "query": [],
+      "body": null,
+      "body_fields": [],
+      "response": "json",
+      "idempotent": true,
+      "dangerous": false
+    },
+    {
+      "id": "getDocuments",
+      "group": "domains",
+      "method": "GET",
+      "path": "/domain/{id}/documents",
+      "summary_en": "Get Documents",
+      "summary_vi": "Get Documents",
+      "query": [],
+      "body": null,
+      "body_fields": [],
+      "response": "json",
+      "idempotent": true,
+      "dangerous": false
+    },
+    {
+      "id": "domainNsReg",
+      "group": "dnsManage",
+      "method": "POST",
+      "path": "/domain/{id}/reg",
+      "summary_en": "Register domain nameservers",
+      "summary_vi": "Register domain nameservers",
+      "query": [],
+      "body": "json",
+      "body_fields": [],
+      "response": "json",
+      "idempotent": false,
+      "dangerous": false
+    },
+    {
+      "id": "domainDns",
+      "group": "dnsManage",
+      "method": "GET",
+      "path": "/domain/{id}/dns",
+      "summary_en": "DNS RecordsDNS Records",
+      "summary_vi": "DNS RecordsDNS Records",
+      "query": [],
+      "body": null,
+      "body_fields": [],
+      "response": "json",
+      "idempotent": true,
+      "dangerous": false
+    },
+    {
+      "id": "domainDnsAdd",
+      "group": "dnsManage",
+      "method": "POST",
+      "path": "/domain/{id}/dns",
+      "summary_en": "Create DNS Records",
+      "summary_vi": "Create DNS Records",
+      "query": [],
+      "body": "json",
+      "body_fields": [
+        {
+          "name": "name",
+          "type": "string",
+          "required": false,
+          "description": "Reord name"
+        },
+        {
+          "name": "type",
+          "type": "string",
+          "required": false,
+          "description": "Reord type"
+        },
+        {
+          "name": "priority",
+          "type": "string",
+          "required": false,
+          "description": "Reord priority"
+        },
+        {
+          "name": "content",
+          "type": "string",
+          "required": false,
+          "description": "Reord content eg. IP addres for A records"
+        }
+      ],
+      "response": "json",
+      "idempotent": false,
+      "dangerous": false
+    },
+    {
+      "id": "domainDnsUpd",
+      "group": "dnsManage",
+      "method": "PUT",
+      "path": "/domain/{id}/dns/{index}",
+      "summary_en": "Update DNS Records",
+      "summary_vi": "Update DNS Records",
+      "query": [],
+      "body": "json",
+      "body_fields": [
+        {
+          "name": "record_id",
+          "type": "integer",
+          "required": false,
+          "description": "Recod index"
+        },
+        {
+          "name": "name",
+          "type": "string",
+          "required": false,
+          "description": "Record name"
+        },
+        {
+          "name": "type",
+          "type": "string",
+          "required": false,
+          "description": "Record type"
+        },
+        {
+          "name": "priority",
+          "type": "string",
+          "required": false,
+          "description": "Record priority"
+        },
+        {
+          "name": "content",
+          "type": "string",
+          "required": false,
+          "description": "Record content eg. IP address for A records"
+        }
+      ],
+      "response": "json",
+      "idempotent": true,
+      "dangerous": false
+    },
+    {
+      "id": "domainDnsDel",
+      "group": "dnsManage",
+      "method": "DELETE",
+      "path": "/domain/{id}/dns/{index}",
+      "summary_en": "Remove DNS Records",
+      "summary_vi": "Remove DNS Records",
+      "query": [
+        {
+          "name": "record_id",
+          "type": "integer",
+          "required": false,
+          "description": "Recod index"
+        }
+      ],
+      "body": null,
+      "body_fields": [],
+      "response": "json",
+      "idempotent": true,
+      "dangerous": false
+    },
+    {
+      "id": "domainDnsSuported",
+      "group": "dnsManage",
+      "method": "GET",
+      "path": "/domain/{id}/dns/types",
+      "summary_en": "DNS Records Types",
+      "summary_vi": "DNS Records Types",
+      "query": [],
+      "body": null,
+      "body_fields": [],
+      "response": "json",
+      "idempotent": true,
+      "dangerous": false
+    },
+    {
+      "id": "domainDnssecGetFlags",
+      "group": "dnsManage",
+      "method": "GET",
+      "path": "/domain/{id}/dnssec/flags",
+      "summary_en": "Returns the available flags",
+      "summary_vi": "Returns the available flags",
+      "query": [],
+      "body": null,
+      "body_fields": [],
+      "response": "json",
+      "idempotent": true,
+      "dangerous": false
+    },
+    {
+      "id": "domainDnssecGet",
+      "group": "dnsManage",
+      "method": "GET",
+      "path": "/domain/{id}/dnssec",
+      "summary_en": "Returns the list of DNSSEC keys",
+      "summary_vi": "Returns the list of DNSSEC keys",
+      "query": [],
+      "body": null,
+      "body_fields": [],
+      "response": "json",
+      "idempotent": true,
+      "dangerous": false
+    },
+    {
+      "id": "domainDnssecAdd",
+      "group": "dnsManage",
+      "method": "PUT",
+      "path": "/domain/{id}/dnssec",
+      "summary_en": "Adds the DNSSEC key",
+      "summary_vi": "Adds the DNSSEC key",
+      "query": [],
+      "body": "json",
+      "body_fields": [],
+      "response": "json",
+      "idempotent": true,
+      "dangerous": false
+    },
+    {
+      "id": "domainDnssecRemove",
+      "group": "dnsManage",
+      "method": "DELETE",
+      "path": "/domain/{id}/dnssec/{key}",
+      "summary_en": "Remove the DNSSEC key",
+      "summary_vi": "Remove the DNSSEC key",
+      "query": [],
+      "body": null,
+      "body_fields": [],
+      "response": "json",
+      "idempotent": true,
+      "dangerous": false
+    },
+    {
+      "id": "service",
+      "group": "services",
+      "method": "GET",
+      "path": "/service",
+      "summary_en": "List services",
+      "summary_vi": "List services",
+      "query": [],
+      "body": null,
+      "body_fields": [],
+      "response": "json",
+      "idempotent": true,
+      "dangerous": false
+    },
+    {
+      "id": "serviceDetails",
+      "group": "services",
+      "method": "GET",
+      "path": "/service/{id}",
+      "summary_en": "Service details",
+      "summary_vi": "Service details",
+      "query": [],
+      "body": null,
+      "body_fields": [],
+      "response": "json",
+      "idempotent": true,
+      "dangerous": false
+    },
+    {
+      "id": "serviceMethods",
+      "group": "services",
+      "method": "GET",
+      "path": "/service/{id}/methods",
+      "summary_en": "List service methods",
+      "summary_vi": "List service methods",
+      "query": [],
+      "body": null,
+      "body_fields": [],
+      "response": "json",
+      "idempotent": true,
+      "dangerous": false
+    },
+    {
+      "id": "serviceCancel",
+      "group": "services",
+      "method": "POST",
+      "path": "/service/{id}/cancel",
+      "summary_en": "Cancel Service",
+      "summary_vi": "Cancel Service",
+      "query": [],
+      "body": "json",
+      "body_fields": [
+        {
+          "name": "immediate",
+          "type": "string",
+          "required": false,
+          "description": "set to <code>false</code> to terminate service at the end of billing date, <code>true</code> - terminate immediately"
+        },
+        {
+          "name": "reason",
+          "type": "string",
+          "required": false,
+          "description": "Reason for this request"
+        }
+      ],
+      "response": "json",
+      "idempotent": false,
+      "dangerous": true
+    },
+    {
+      "id": "serviceGetLabel",
+      "group": "services",
+      "method": "GET",
+      "path": "/service/{id}/label",
+      "summary_en": "Service label",
+      "summary_vi": "Service label",
+      "query": [],
+      "body": null,
+      "body_fields": [],
+      "response": "json",
+      "idempotent": true,
+      "dangerous": false
+    },
+    {
+      "id": "serviceSetLabel",
+      "group": "services",
+      "method": "POST",
+      "path": "/service/{id}/label",
+      "summary_en": "Change service label",
+      "summary_vi": "Change service label",
+      "query": [],
+      "body": "json",
+      "body_fields": [
+        {
+          "name": "label",
+          "type": "string",
+          "required": false,
+          "description": "New label"
+        }
+      ],
+      "response": "json",
+      "idempotent": false,
+      "dangerous": false
+    },
+    {
+      "id": "serviceRenew",
+      "group": "services",
+      "method": "POST",
+      "path": "/service/{id}/renew",
+      "summary_en": "Manual Service Renew",
+      "summary_vi": "Manual Service Renew",
+      "query": [],
+      "body": "json",
+      "body_fields": [],
+      "response": "json",
+      "idempotent": false,
+      "dangerous": true
+    },
+    {
+      "id": "serviceCycle",
+      "group": "services",
+      "method": "GET",
+      "path": "/service/{id}/cycle",
+      "summary_en": "List Billing Cycle",
+      "summary_vi": "List Billing Cycle",
+      "query": [],
+      "body": null,
+      "body_fields": [],
+      "response": "json",
+      "idempotent": true,
+      "dangerous": false
+    },
+    {
+      "id": "serviceCycleSet",
+      "group": "services",
+      "method": "POST",
+      "path": "/service/{id}/cycle",
+      "summary_en": "Change Billing Cycle",
+      "summary_vi": "Change Billing Cycle",
+      "query": [],
+      "body": "json",
+      "body_fields": [
+        {
+          "name": "cycle",
+          "type": "string",
+          "required": false,
+          "description": "New billing cycle"
+        }
+      ],
+      "response": "json",
+      "idempotent": false,
+      "dangerous": false
+    },
+    {
+      "id": "dnsGet",
+      "group": "dns",
+      "method": "GET",
+      "path": "/dns",
+      "summary_en": "List DNS",
+      "summary_vi": "List DNS",
+      "query": [],
+      "body": null,
+      "body_fields": [],
+      "response": "json",
+      "idempotent": true,
+      "dangerous": false
+    },
+    {
+      "id": "dnsAddZone",
+      "group": "dns",
+      "method": "POST",
+      "path": "/service/{service_id}/dns",
+      "summary_en": "Add DNS Zone",
+      "summary_vi": "Add DNS Zone",
+      "query": [],
+      "body": "json",
+      "body_fields": [
+        {
+          "name": "name",
+          "type": "string",
+          "required": false,
+          "description": "Zone name"
+        }
+      ],
+      "response": "json",
+      "idempotent": false,
+      "dangerous": false
+    },
+    {
+      "id": "dnsListZones",
+      "group": "dns",
+      "method": "GET",
+      "path": "/service/{service_id}/dns",
+      "summary_en": "List DNS for service",
+      "summary_vi": "List DNS for service",
+      "query": [],
+      "body": null,
+      "body_fields": [],
+      "response": "json",
+      "idempotent": true,
+      "dangerous": false
+    },
+    {
+      "id": "dnsGetZone",
+      "group": "dns",
+      "method": "GET",
+      "path": "/service/{service_id}/dns/{zone_id}",
+      "summary_en": "Get DNS details",
+      "summary_vi": "Get DNS details",
+      "query": [],
+      "body": null,
+      "body_fields": [],
+      "response": "json",
+      "idempotent": true,
+      "dangerous": false
+    },
+    {
+      "id": "dnsDeleteZone",
+      "group": "dns",
+      "method": "DELETE",
+      "path": "/service/{service_id}/dns/{zone_id}",
+      "summary_en": "Remove DNS zone",
+      "summary_vi": "Remove DNS zone",
+      "query": [],
+      "body": null,
+      "body_fields": [],
+      "response": "json",
+      "idempotent": true,
+      "dangerous": true
+    },
+    {
+      "id": "dnsAddRecord",
+      "group": "dns",
+      "method": "POST",
+      "path": "/service/{service_id}/dns/{zone_id}/records",
+      "summary_en": "Add DNS Record",
+      "summary_vi": "Add DNS Record",
+      "query": [],
+      "body": "json",
+      "body_fields": [
+        {
+          "name": "name",
+          "type": "string",
+          "required": false,
+          "description": "Record name"
+        },
+        {
+          "name": "ttl",
+          "type": "integer",
+          "required": false,
+          "description": "Record ttl"
+        },
+        {
+          "name": "priority",
+          "type": "integer",
+          "required": false,
+          "description": "Priority of the record"
+        },
+        {
+          "name": "type",
+          "type": "string",
+          "required": false,
+          "description": "Record type"
+        },
+        {
+          "name": "content",
+          "type": "string",
+          "required": false,
+          "description": "Contents of the record"
+        },
+        {
+          "name": "comment",
+          "type": "string",
+          "required": false,
+          "description": "Optional record comment (max 255)"
+        }
+      ],
+      "response": "json",
+      "idempotent": false,
+      "dangerous": false
+    },
+    {
+      "id": "dnsEditRecord",
+      "group": "dns",
+      "method": "PUT",
+      "path": "/service/{service_id}/dns/{zone_id}/records/{record_id}",
+      "summary_en": "Edit DNS Record",
+      "summary_vi": "Edit DNS Record",
+      "query": [],
+      "body": "json",
+      "body_fields": [
+        {
+          "name": "name",
+          "type": "string",
+          "required": false,
+          "description": "Record name"
+        },
+        {
+          "name": "ttl",
+          "type": "integer",
+          "required": false,
+          "description": "Record ttl"
+        },
+        {
+          "name": "priority",
+          "type": "integer",
+          "required": false,
+          "description": "Priority of the record"
+        },
+        {
+          "name": "type",
+          "type": "string",
+          "required": false,
+          "description": "Record type"
+        },
+        {
+          "name": "content",
+          "type": "string",
+          "required": false,
+          "description": "Contents of the record"
+        },
+        {
+          "name": "comment",
+          "type": "string",
+          "required": false,
+          "description": "Optional record comment (max 255)"
+        }
+      ],
+      "response": "json",
+      "idempotent": true,
+      "dangerous": false
+    },
+    {
+      "id": "dnsDeleteRecord",
+      "group": "dns",
+      "method": "DELETE",
+      "path": "/service/{service_id}/dns/{zone_id}/records/{record_id}",
+      "summary_en": "Remove DNS Record",
+      "summary_vi": "Remove DNS Record",
+      "query": [],
+      "body": null,
+      "body_fields": [],
+      "response": "json",
+      "idempotent": true,
+      "dangerous": true
+    },
+    {
+      "id": "dnsZoneComment",
+      "group": "dns",
+      "method": "PUT",
+      "path": "/service/{service_id}/dns/{zone_id}/comment",
+      "summary_en": "Set DNS zone comment",
+      "summary_vi": "Set DNS zone comment",
+      "query": [],
+      "body": "json",
+      "body_fields": [
+        {
+          "name": "comment",
+          "type": "string",
+          "required": false,
+          "description": "Comment, up to 255 characters; empty clears it"
+        }
+      ],
+      "response": "json",
+      "idempotent": true,
+      "dangerous": false
+    },
+    {
+      "id": "zones",
+      "group": "clouDns",
+      "method": "GET",
+      "path": "/service/{id}/cloudns/zones",
+      "summary_en": "List DNS Zones",
+      "summary_vi": "List DNS Zones",
+      "query": [],
+      "body": null,
+      "body_fields": [],
+      "response": "json",
+      "idempotent": true,
+      "dangerous": false
+    },
+    {
+      "id": "records",
+      "group": "clouDns",
+      "method": "GET",
+      "path": "/service/{id}/cloudns/zone/{domain}/records",
+      "summary_en": "List Zone Records",
+      "summary_vi": "List Zone Records",
+      "query": [],
+      "body": null,
+      "body_fields": [],
+      "response": "json",
+      "idempotent": true,
+      "dangerous": false
+    },
+    {
+      "id": "addRecord",
+      "group": "clouDns",
+      "method": "POST",
+      "path": "/service/{id}/cloudns/zone/{domain}/record",
+      "summary_en": "Add DNS Record",
+      "summary_vi": "Add DNS Record",
+      "query": [],
+      "body": "json",
+      "body_fields": [
+        {
+          "name": "type",
+          "type": "string",
+          "required": true,
+          "description": "Record type (A, AAAA, CNAME, MX, TXT, …)"
+        },
+        {
+          "name": "name",
+          "type": "string",
+          "required": true,
+          "description": "Record host/name"
+        },
+        {
+          "name": "content",
+          "type": "string",
+          "required": true,
+          "description": "Record value"
+        },
+        {
+          "name": "ttl",
+          "type": "integer",
+          "required": false,
+          "description": "TTL in seconds"
+        },
+        {
+          "name": "priority",
+          "type": "integer",
+          "required": false,
+          "description": "Priority (MX/SRV)"
+        }
+      ],
+      "response": "json",
+      "idempotent": false,
+      "dangerous": false
+    },
+    {
+      "id": "editRecord",
+      "group": "clouDns",
+      "method": "PUT",
+      "path": "/service/{id}/cloudns/zone/{domain}/record/{record}",
+      "summary_en": "Edit DNS Record",
+      "summary_vi": "Edit DNS Record",
+      "query": [],
+      "body": "json",
+      "body_fields": [],
+      "response": "json",
+      "idempotent": true,
+      "dangerous": false
+    },
+    {
+      "id": "deleteRecord",
+      "group": "clouDns",
+      "method": "DELETE",
+      "path": "/service/{id}/cloudns/zone/{domain}/record/{record}",
+      "summary_en": "Delete DNS Record",
+      "summary_vi": "Delete DNS Record",
+      "query": [],
+      "body": null,
+      "body_fields": [],
+      "response": "json",
+      "idempotent": true,
+      "dangerous": true
+    },
+    {
+      "id": "listExpiring",
+      "group": "willExpired",
+      "method": "GET",
+      "path": "/willexpired",
+      "summary_en": "List Expiring",
+      "summary_vi": "List Expiring",
+      "query": [
+        {
+          "name": "days",
+          "type": "integer",
+          "required": false,
+          "description": "Cửa sổ nhìn về phía trước, tính bằng ngày (1-3650). Mặc định lấy từ cấu hình module (30)."
+        },
+        {
+          "name": "type",
+          "type": "string",
+          "required": false,
+          "description": "Lọc theo loại: all | service | domain. Mặc định all."
+        },
+        {
+          "name": "status",
+          "type": "string",
+          "required": false,
+          "description": "Lọc theo trạng thái: all | Active | Suspended | Expired | Pending. Mặc định all."
+        },
+        {
+          "name": "search",
+          "type": "string",
+          "required": false,
+          "description": "Tìm trong tên sản phẩm, tên miền, nhãn, hoặc khớp chính xác ID."
+        },
+        {
+          "name": "sort",
+          "type": "string",
+          "required": false,
+          "description": "Sắp xếp theo: expires | name | amount | status | id | type. Mặc định expires."
+        },
+        {
+          "name": "dir",
+          "type": "string",
+          "required": false,
+          "description": "Chiều sắp xếp: asc | desc. Mặc định asc."
+        },
+        {
+          "name": "page",
+          "type": "integer",
+          "required": false,
+          "description": "Số trang, bắt đầu từ 1."
+        },
+        {
+          "name": "per_page",
+          "type": "integer",
+          "required": false,
+          "description": "Số dòng mỗi trang (1-200)."
+        }
+      ],
+      "body": null,
+      "body_fields": [],
+      "response": "json",
+      "idempotent": true,
+      "dangerous": false
+    },
+    {
+      "id": "summary",
+      "group": "willExpired",
+      "method": "GET",
+      "path": "/willexpired/summary",
+      "summary_en": "Expiring Summary",
+      "summary_vi": "Expiring Summary",
+      "query": [
+        {
+          "name": "days",
+          "type": "integer",
+          "required": false,
+          "description": "Cửa sổ nhìn về phía trước, tính bằng ngày (1-3650). Mặc định lấy từ cấu hình module (30)."
+        },
+        {
+          "name": "type",
+          "type": "string",
+          "required": false,
+          "description": "Lọc theo loại: all | service | domain. Mặc định all."
+        },
+        {
+          "name": "status",
+          "type": "string",
+          "required": false,
+          "description": "Lọc theo trạng thái: all | Active | Suspended | Expired | Pending. Mặc định all."
+        },
+        {
+          "name": "search",
+          "type": "string",
+          "required": false,
+          "description": "Tìm trong tên sản phẩm, tên miền, nhãn, hoặc khớp chính xác ID."
+        },
+        {
+          "name": "sort",
+          "type": "string",
+          "required": false,
+          "description": "Sắp xếp theo: expires | name | amount | status | id | type. Mặc định expires."
+        },
+        {
+          "name": "dir",
+          "type": "string",
+          "required": false,
+          "description": "Chiều sắp xếp: asc | desc. Mặc định asc."
+        },
+        {
+          "name": "page",
+          "type": "integer",
+          "required": false,
+          "description": "Số trang, bắt đầu từ 1."
+        },
+        {
+          "name": "per_page",
+          "type": "integer",
+          "required": false,
+          "description": "Số dòng mỗi trang (1-200)."
+        }
+      ],
+      "body": null,
+      "body_fields": [],
+      "response": "json",
+      "idempotent": true,
+      "dangerous": false
+    },
+    {
+      "id": "config",
+      "group": "willExpired",
+      "method": "GET",
+      "path": "/willexpired/config",
+      "summary_en": "Module Config",
+      "summary_vi": "Module Config",
+      "query": [],
+      "body": null,
+      "body_fields": [],
+      "response": "json",
+      "idempotent": true,
+      "dangerous": false
+    },
+    {
+      "id": "invoices",
+      "group": "willExpired",
+      "method": "GET",
+      "path": "/willexpired/invoices",
+      "summary_en": "Open Renewal Invoices",
+      "summary_vi": "Open Renewal Invoices",
+      "query": [
+        {
+          "name": "days",
+          "type": "integer",
+          "required": false,
+          "description": "Cửa sổ nhìn về phía trước, tính bằng ngày (1-3650). Mặc định lấy từ cấu hình module (30)."
+        },
+        {
+          "name": "type",
+          "type": "string",
+          "required": false,
+          "description": "Lọc theo loại: all | service | domain. Mặc định all."
+        },
+        {
+          "name": "status",
+          "type": "string",
+          "required": false,
+          "description": "Lọc theo trạng thái: all | Active | Suspended | Expired | Pending. Mặc định all."
+        },
+        {
+          "name": "search",
+          "type": "string",
+          "required": false,
+          "description": "Tìm trong tên sản phẩm, tên miền, nhãn, hoặc khớp chính xác ID."
+        },
+        {
+          "name": "sort",
+          "type": "string",
+          "required": false,
+          "description": "Sắp xếp theo: expires | name | amount | status | id | type. Mặc định expires."
+        },
+        {
+          "name": "dir",
+          "type": "string",
+          "required": false,
+          "description": "Chiều sắp xếp: asc | desc. Mặc định asc."
+        },
+        {
+          "name": "page",
+          "type": "integer",
+          "required": false,
+          "description": "Số trang, bắt đầu từ 1."
+        },
+        {
+          "name": "per_page",
+          "type": "integer",
+          "required": false,
+          "description": "Số dòng mỗi trang (1-200)."
+        }
+      ],
+      "body": null,
+      "body_fields": [],
+      "response": "json",
+      "idempotent": true,
+      "dangerous": false
+    },
+    {
+      "id": "requests",
+      "group": "willExpired",
+      "method": "GET",
+      "path": "/willexpired/requests",
+      "summary_en": "Renewal Request Log",
+      "summary_vi": "Renewal Request Log",
+      "query": [
+        {
+          "name": "limit",
+          "type": "integer",
+          "required": false,
+          "description": "Số dòng trả về (1-200). Mặc định 20."
+        }
+      ],
+      "body": null,
+      "body_fields": [],
+      "response": "json",
+      "idempotent": true,
+      "dangerous": false
+    },
+    {
+      "id": "exportAll",
+      "group": "willExpired",
+      "method": "GET",
+      "path": "/willexpired/export",
+      "summary_en": "Export All",
+      "summary_vi": "Export All",
+      "query": [
+        {
+          "name": "days",
+          "type": "integer",
+          "required": false,
+          "description": "Cửa sổ nhìn về phía trước, tính bằng ngày (1-3650). Mặc định lấy từ cấu hình module (30)."
+        },
+        {
+          "name": "type",
+          "type": "string",
+          "required": false,
+          "description": "Lọc theo loại: all | service | domain. Mặc định all."
+        },
+        {
+          "name": "status",
+          "type": "string",
+          "required": false,
+          "description": "Lọc theo trạng thái: all | Active | Suspended | Expired | Pending. Mặc định all."
+        },
+        {
+          "name": "search",
+          "type": "string",
+          "required": false,
+          "description": "Tìm trong tên sản phẩm, tên miền, nhãn, hoặc khớp chính xác ID."
+        },
+        {
+          "name": "sort",
+          "type": "string",
+          "required": false,
+          "description": "Sắp xếp theo: expires | name | amount | status | id | type. Mặc định expires."
+        },
+        {
+          "name": "dir",
+          "type": "string",
+          "required": false,
+          "description": "Chiều sắp xếp: asc | desc. Mặc định asc."
+        },
+        {
+          "name": "page",
+          "type": "integer",
+          "required": false,
+          "description": "Số trang, bắt đầu từ 1."
+        },
+        {
+          "name": "per_page",
+          "type": "integer",
+          "required": false,
+          "description": "Số dòng mỗi trang (1-200)."
+        }
+      ],
+      "body": null,
+      "body_fields": [],
+      "response": "json",
+      "idempotent": true,
+      "dangerous": false
+    },
+    {
+      "id": "itemDetail",
+      "group": "willExpired",
+      "method": "GET",
+      "path": "/willexpired/{type}/{id}",
+      "summary_en": "Item Detail",
+      "summary_vi": "Item Detail",
+      "query": [],
+      "body": null,
+      "body_fields": [],
+      "response": "json",
+      "idempotent": true,
+      "dangerous": false
+    },
+    {
+      "id": "renew",
+      "group": "willExpired",
+      "method": "POST",
+      "path": "/willexpired/{type}/{id}/renew",
+      "summary_en": "Renew",
+      "summary_vi": "Renew",
+      "query": [],
+      "body": "json",
+      "body_fields": [],
+      "response": "json",
+      "idempotent": false,
+      "dangerous": true
+    },
+    {
+      "id": "getAutoRenew",
+      "group": "willExpired",
+      "method": "GET",
+      "path": "/willexpired/{type}/{id}/autorenew",
+      "summary_en": "Get AutoRenew",
+      "summary_vi": "Get AutoRenew",
+      "query": [],
+      "body": null,
+      "body_fields": [],
+      "response": "json",
+      "idempotent": true,
+      "dangerous": false
+    },
+    {
+      "id": "setAutoRenew",
+      "group": "willExpired",
+      "method": "PUT",
+      "path": "/willexpired/{type}/{id}/autorenew",
+      "summary_en": "Set AutoRenew",
+      "summary_vi": "Set AutoRenew",
+      "query": [],
+      "body": "json",
+      "body_fields": [
+        {
+          "name": "autorenew",
+          "type": "boolean",
+          "required": true,
+          "description": "1/true/on để bật, 0/false/off để tắt."
+        }
+      ],
+      "response": "json",
+      "idempotent": true,
+      "dangerous": true
+    }
+  ]
+}
