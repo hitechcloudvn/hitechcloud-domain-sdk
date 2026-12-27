@@ -34,7 +34,7 @@ Gói được build và đính kèm trong từng [GitHub release](https://github
 | Ngôn ngữ | Cài đặt |
 |---|---|
 | TypeScript / JavaScript (Node.js 18+) | `npm install https://github.com/hitechcloudvn/hitechcloud-domain-sdk/releases/download/v0.1.0/hitechcloud-domain-0.1.0.tgz` |
-| Python 3.9+ | `pip install "hitechcloud-domain @ git+https://github.com/hitechcloudvn/hitechcloud-domain-sdk@v0.1.0#subdirectory=python"` |
+| Python 3.10+ | `pip install "hitechcloud-domain @ git+https://github.com/hitechcloudvn/hitechcloud-domain-sdk@v0.1.0#subdirectory=python"` |
 | Go 1.21+ | `go get github.com/hitechcloudvn/hitechcloud-domain-sdk/go@v0.1.0` |
 | PHP 8.1+ | thêm `{"type": "vcs", "url": "https://github.com/hitechcloudvn/hitechcloud-domain-sdk"}` vào `repositories`, rồi `composer require hitechcloud/domain-sdk:^0.1` |
 | Java 17+ | tải `hitechcloud-domain-0.1.0.jar` trong release (Maven `vn.hitechcloud:hitechcloud-domain:0.1.0` khi đã đăng) |
