@@ -1,6 +1,6 @@
 # HiTechCloud Domains & DNS — Java SDK
 
-Maven coordinates: `vn.hitechcloud:hitechcloud-domain:0.2.0` (Java 17+).
+Maven coordinates: `vn.hitechcloud:hitechcloud-domain:0.3.0` (Java 17+).
 
 ```java
 DomainClient client = ClientOptions.builder()

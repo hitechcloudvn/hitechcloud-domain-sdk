@@ -4,7 +4,7 @@ Official Rust SDK for HiTechCloud Domains & DNS. Async (Tokio + reqwest with rus
 
 ```toml
 [dependencies]
-hitechcloud-domain = "0.2"
+hitechcloud-domain = "0.3"
 tokio = { version = "1", features = ["macros", "rt-multi-thread"] }
 ```
 
