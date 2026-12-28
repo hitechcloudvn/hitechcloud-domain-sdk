@@ -1,7 +1,7 @@
 # HiTechCloud Domains & DNS — Kotlin SDK
 
 Kotlin client for JVM 8+ and Android (minSdk 21+): coroutines (`suspend` functions), `kotlinx.serialization` JSON, OkHttp.
-Coordinates: `vn.hitechcloud:hitechcloud-domain-kotlin:0.2.0`, package `vn.hitechcloud.kotlin.domain`.
+Coordinates: `vn.hitechcloud:hitechcloud-domain-kotlin:0.3.0`, package `vn.hitechcloud.kotlin.domain`.
 
 ## Install
 
@@ -20,11 +20,11 @@ repositories {
 }
 
 dependencies {
-    implementation("vn.hitechcloud:hitechcloud-domain-kotlin:0.2.0")
+    implementation("vn.hitechcloud:hitechcloud-domain-kotlin:0.3.0")
 }
 ```
 
-Maven Central (once publishing is switched on): `implementation("vn.hitechcloud:hitechcloud-domain-kotlin:0.2.0")` with `mavenCentral()` only. Each [GitHub release](https://github.com/hitechcloudvn/hitechcloud-domain-sdk/releases) also carries the jar.
+Maven Central (once publishing is switched on): `implementation("vn.hitechcloud:hitechcloud-domain-kotlin:0.3.0")` with `mavenCentral()` only. Each [GitHub release](https://github.com/hitechcloudvn/hitechcloud-domain-sdk/releases) also carries the jar.
 
 ## Quick start
 
