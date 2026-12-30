@@ -1,54 +1,32 @@
-> **English** | [Tiếng Việt](README.vi.md)
+<p align="center"><img src="docs/presentation/images/banner-en.png" alt="HiTechCloud Domains & DNS SDK: Register, renew and point domains, and edit DNS zones, through the HiTechCloud User API"></p>
 
 # HiTechCloud Domains & DNS SDK
+
+**English** · [Tiếng Việt](README.vi.md)
+
+Client libraries for domains and DNS in the HiTechCloud User API: availability, orders, nameservers, contacts, DNSSEC and zone records. For customers who manage many names, or build a small domain panel. You need a my.hitechcloud.vn account with a personal access token.
+
+**Showcase**: [features, flow, components](docs/presentation/SHOWCASE.md) · **Overview deck**: [PowerPoint](docs/presentation/hitechcloud-domain-sdk-en.pptx), [PDF](docs/presentation/hitechcloud-domain-sdk-en.pdf)
+
+<p align="center"><img src="docs/presentation/images/features-en.png" alt="From search to DNS records: Availability and TLDs; Order and renew; Name settings; Zones and DNSSEC; Server and mobile languages; OTE sandbox"></p>
+
+## How it works
+
+<p align="center"><img src="docs/presentation/images/flow-en.png" alt="Check the name → Try it on OTE → Order → Point it"></p>
+
+## At a glance
 
 [![CI](https://github.com/hitechcloudvn/hitechcloud-domain-sdk/actions/workflows/ci.yml/badge.svg)](https://github.com/hitechcloudvn/hitechcloud-domain-sdk/actions/workflows/ci.yml)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 
-Register, renew and transfer domains, manage nameservers, contacts and DNS zones through the User API.
-
-Official SDKs for **HiTechCloud Domains & DNS** in 11 languages: TypeScript, Python, Go, PHP, Java, C#, Ruby, Rust, Kotlin, Swift, Dart. 69 endpoints in 6 groups, all generated from one manifest so every language behaves the same.
-
-| | |
-|---|---|
+| Item | Value |
+| --- | --- |
 | API base URL | `https://api.hitechcloud.vn/api` |
-| Authentication | `Authorization: Bearer hbuat_... personal access token or JWT` |
+| Authentication | Bearer token: personal access token `hbuat_…`, or a JWT |
 | Portal (keys, settings) | <https://my.hitechcloud.vn> |
 | Documentation | <https://developers.hitechcloud.vn/user-api> |
 | Products | [/ten-mien](https://hitechcloud.vn/ten-mien) |
 | Laravel package | [hitechcloudvn/hitechcloud-domain-laravel](https://github.com/hitechcloudvn/hitechcloud-domain-laravel) |
-
-## Configuration
-
-| Environment variable | Meaning |
-|---|---|
-| `HITECHCLOUD_API_URL` | Base URL or preset name (default `https://api.hitechcloud.vn/api`) |
-| `HITECHCLOUD_ENV` | Preset used when no base URL is set: `production` (https://api.hitechcloud.vn/api), `ote` (https://ote.hitechcloud.vn/api) |
-| `HITECHCLOUD_TOKEN` | API key (hbuat_... personal access token or JWT) |
-
-Every option can also be passed to the client constructor. Requests time out after 30 s. `429` responses are retried for every method and `502`/`503`/`504` or network errors only for idempotent requests (GET, or calls marked idempotent), up to 3 times, honouring `Retry-After` and otherwise using exponential backoff with jitter; a requested wait longer than 30 s is returned as an error instead.
-
-> Create a personal access token at my.hitechcloud.vn (API & MCP). For email/password login with 2FA and automatic refresh use the core User API SDK hitechcloud-sdk.
-
-## OTE sandbox
-
-`ote` (https://ote.hitechcloud.vn/api) is the Operational Test Environment of the User API. Sign in with your own my.hitechcloud.vn credentials or token: read endpoints return your real data, read-only; every write (orders, payments, renewals, cancellations, DNS and infrastructure actions) is simulated in a private sandbox with ids 700000000–799999999 and never touches your real account. Reset the sandbox with `POST /ote/reset` and inspect it with `GET /ote/state` (that is `https://ote.hitechcloud.vn/api/ote/reset` and `/ote/state`); responses carry `X-HiTechCloud-Environment: ote`. Reference: <https://ote.hitechcloud.vn/docs>.
-
-Select it with `HITECHCLOUD_ENV=ote` (or `HITECHCLOUD_API_URL=ote`), or in code:
-
-| Language | Option |
-|---|---|
-| TypeScript | `new Domain({ baseUrl: "ote" })` |
-| Python | `Domain(base_url="ote")` |
-| Go | `domain.NewClient(domain.Options{BaseURL: "ote"})` |
-| PHP | `new DomainClient(['baseUrl' => 'ote'])` |
-| Java | `ClientOptions.builder().baseUrl("ote").build()` |
-| C# | `new DomainClient(new ClientOptions { BaseUrl = "ote" })` |
-| Ruby | `HiTechCloudDomain::Client.new(base_url: "ote")` |
-| Rust | `Options { base_url: Some("ote".into()), ..Default::default() }` |
-| Kotlin | `Domain(ClientOptions(baseUrl = "ote"))` |
-| Swift | `Domain(options: ClientOptions(baseURL: "ote"))` |
-| Dart | `Domain(ClientOptions(baseUrl: 'ote'))` |
 
 ## Install
 
@@ -118,6 +96,38 @@ final result = await client.domains.domain2();
 
 Every language folder ([`typescript/`](typescript/), [`python/`](python/), [`go/`](go/), [`php/`](php/), [`java/`](java/), [`csharp/`](csharp/), [`ruby/`](ruby/), [`rust/`](rust/), [`kotlin/`](kotlin/), [`swift/`](swift/), [`dart/`](dart/)) has its own README, an example and tests.
 
+## Configuration
+
+| Environment variable | Meaning |
+|---|---|
+| `HITECHCLOUD_API_URL` | Base URL or preset name (default `https://api.hitechcloud.vn/api`) |
+| `HITECHCLOUD_ENV` | Preset used when no base URL is set: `production` (https://api.hitechcloud.vn/api), `ote` (https://ote.hitechcloud.vn/api) |
+| `HITECHCLOUD_TOKEN` | Token: personal access token `hbuat_…`, or a JWT |
+
+Every option can also be passed to the client constructor. Requests time out after 30 s. `429` responses are retried for every method and `502`/`503`/`504` or network errors only for idempotent requests (GET, or calls marked idempotent), up to 3 times, honouring `Retry-After` and otherwise using exponential backoff with jitter; a requested wait longer than 30 s is returned as an error instead.
+
+> Create a personal access token at my.hitechcloud.vn (API & MCP). To sign in with email, password and 2FA, with automatic refresh, use the [User API SDK](https://github.com/hitechcloudvn/hitechcloud-sdk).
+
+## OTE sandbox
+
+`ote` (https://ote.hitechcloud.vn/api) is the Operational Test Environment of the User API. Sign in with your own my.hitechcloud.vn credentials or token: read endpoints return your real data, read-only; every write (orders, payments, renewals, cancellations, DNS and infrastructure actions) is simulated in a private sandbox with ids 700000000–799999999 and never touches your real account. Reset the sandbox with `POST /ote/reset` and inspect it with `GET /ote/state` (that is `https://ote.hitechcloud.vn/api/ote/reset` and `/ote/state`); responses carry `X-HiTechCloud-Environment: ote`. Reference: <https://ote.hitechcloud.vn/docs>.
+
+Select it with `HITECHCLOUD_ENV=ote` (or `HITECHCLOUD_API_URL=ote`), or in code:
+
+| Language | Option |
+|---|---|
+| TypeScript | `new Domain({ baseUrl: "ote" })` |
+| Python | `Domain(base_url="ote")` |
+| Go | `domain.NewClient(domain.Options{BaseURL: "ote"})` |
+| PHP | `new DomainClient(['baseUrl' => 'ote'])` |
+| Java | `ClientOptions.builder().baseUrl("ote").build()` |
+| C# | `new DomainClient(new ClientOptions { BaseUrl = "ote" })` |
+| Ruby | `HiTechCloudDomain::Client.new(base_url: "ote")` |
+| Rust | `Options { base_url: Some("ote".into()), ..Default::default() }` |
+| Kotlin | `Domain(ClientOptions(baseUrl = "ote"))` |
+| Swift | `Domain(options: ClientOptions(baseURL: "ote"))` |
+| Dart | `Domain(ClientOptions(baseUrl: 'ote'))` |
+
 ## Products
 
 Filter your services by product with `servicesByProduct(key)` (TypeScript), `services_by_product(key)` (Python), `ServicesByProduct(ctx, key)` (Go) or `servicesByProduct(key)` (Kotlin, Swift, Dart); the helpers call `GET /service` and keep the services whose `category_url` belongs to the product.
@@ -152,13 +162,13 @@ Filter your services by product with `servicesByProduct(key)` (TypeScript), `ser
 | `domains` | POST | `/domain/lookup` | Domain availability |
 | `domains` | GET | `/domain/order` | Available TLDs |
 | `domains` | POST | `/domain/order` | Order new domain **(real, billable or irreversible)** |
-| `domains` | GET | `/domain/order/{id}/form` | Additinal data for TLD |
+| `domains` | GET | `/domain/order/{id}/form` | Additional data for a TLD |
 | `domains` | POST | `/domain/{id}/renew` | Renew domain **(real, billable or irreversible)** |
 | `domains` | GET | `/domain/{id}/dnssec/fetch` | Fetch DNSSEC key from nameservers |
 | `domains` | GET | `/whoislookup/{domain}` | Perform WHOIS Lookup |
 | `domains` | GET | `/domain/{id}/documents` | Get Documents |
 | `dnsManage` | POST | `/domain/{id}/reg` | Register domain nameservers |
-| `dnsManage` | GET | `/domain/{id}/dns` | DNS RecordsDNS Records |
+| `dnsManage` | GET | `/domain/{id}/dns` | DNS records |
 | `dnsManage` | POST | `/domain/{id}/dns` | Create DNS Records |
 | `dnsManage` | PUT | `/domain/{id}/dns/{index}` | Update DNS Records |
 | `dnsManage` | DELETE | `/domain/{id}/dns/{index}` | Remove DNS Records |
@@ -206,6 +216,7 @@ Call any other path with the generic `request` method of each client.
 ## Errors
 
 HTTP errors raise typed errors carrying `status`, the machine-readable `code` from the response body, `message`, `body` and headers: authentication (401), permission denied (403), not found (404), conflict (409), validation (400/422), rate limit (429, with `retryAfter`) and server errors (5xx). Network failures and timeouts raise a network error. The service returns errors as `{"error": ["<code>"]}`.
+
 ## Development
 
 The SDKs are generated by `hitechcloud-sdk-generator` from [`sdk-manifest.json`](sdk-manifest.json); fix the manifest or the generator rather than editing generated files. CI runs the linters and unit tests of every language plus CodeQL on each pull request.
@@ -217,3 +228,7 @@ The SDKs are generated by `hitechcloud-sdk-generator` from [`sdk-manifest.json`]
 ## License
 
 [MIT](LICENSE)
+
+## Project documents
+
+[License](LICENSE) · [Security policy](SECURITY.md) · [Contributing](CONTRIBUTING.md) · [Code of conduct](CODE_OF_CONDUCT.md) · [Support](SUPPORT.md) · [Changelog](CHANGELOG.md)
