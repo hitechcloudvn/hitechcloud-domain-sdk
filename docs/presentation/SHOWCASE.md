@@ -14,7 +14,6 @@ Download: [PowerPoint](hitechcloud-domain-sdk-en.pptx) · [PDF](hitechcloud-doma
 | --- | --- |
 | Someone checks expiry dates in a calendar | The expiring group lists what is due and opens renewal invoices |
 | Changing nameservers on thirty names takes an afternoon | A short script updates each name and reports errors |
-| Request code is copied from a wiki page and slowly diverges | A tested client per language, all generated from the same manifest |
 | A 429 answer stops the whole script | The client waits for Retry-After and tries again, up to 3 times |
 
 ## From search to DNS records

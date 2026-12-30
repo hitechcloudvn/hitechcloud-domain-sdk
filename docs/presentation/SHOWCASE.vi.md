@@ -14,7 +14,6 @@ Tải về: [PowerPoint](hitechcloud-domain-sdk-vi.pptx) · [PDF](hitechcloud-do
 | --- | --- |
 | Có người phải canh ngày hết hạn trên lịch | Nhóm willExpired liệt kê tên miền sắp hết hạn và mở hoá đơn gia hạn |
 | Đổi nameserver cho ba mươi tên miền mất cả buổi chiều | Một script ngắn cập nhật từng tên và báo lỗi nếu có |
-| Đoạn mã gọi API chép từ wiki rồi mỗi nơi sửa một kiểu | Mỗi ngôn ngữ có client kèm kiểm thử, sinh từ cùng một manifest |
 | Gặp mã 429 là cả script dừng | Client chờ theo Retry-After rồi thử lại, tối đa 3 lần |
 
 ## Từ tìm tên đến bản ghi DNS
